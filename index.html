@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You ❤️</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* --- GLOBAL STYLES --- */
+      body {
+        font-family: 'Quicksand', sans-serif;
+        background-color: #fff0f5; /* Lavender Blush */
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .handwriting {
+        font-family: 'Pacifico', cursive;
+      }
+      
+      /* --- ANIMATIONS (Pengganti Framer Motion) --- */
+      @keyframes floatUp {
+        0% { transform: translateY(110vh); opacity: 0; }
+        10% { opacity: 0.8; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+      }
+      
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      @keyframes orbit {
+        0% { transform: scale(1) translate(0, 0); }
+        50% { transform: scale(1.2) translate(-5px, -5px); }
+        100% { transform: scale(1) translate(0, 0); }
+      }
+
+      @keyframes blobMove {
+        0% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+        100% { transform: translate(0, 0) scale(1); }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes wiggle {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-3deg); }
+        75% { transform: rotate(3deg); }
+      }
+
+      .animate-float-heart {
+        position: absolute;
+        animation: floatUp linear infinite;
+      }
+
+      .animate-fade-in {
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-500 { animation-delay: 0.5s; }
+      .delay-1000 { animation-delay: 1s; }
+
+      /* Utility to hide elements */
+      .hidden { display: none !important; }
+      
+      /* Blob Background */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.4;
+        animation: blobMove 20s infinite alternate ease-in-out;
+      }
+    </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-900 relative">
+
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="blob bg-purple-200 w-96 h-96 -top-20 -left-20"></div>
+        <div class="blob bg-pink-200 w-96 h-96 top-0 -right-20" style="animation-delay: -5s;"></div>
+        <div class="blob bg-orange-100 w-96 h-96 -bottom-32 -left-20" style="animation-delay: -10s;"></div>
+        <div class="blob bg-blue-100 w-80 h-80 bottom-1/4 right-0" style="animation-delay: -15s;"></div>
+    </div>
+
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative z-10">
+        <div class="mb-6 relative animate-fade-in">
+            <div id="hero-heart" class="relative inline-block transition-transform duration-100 ease-out">
+                <div style="animation: heartbeat 1.2s infinite ease-in-out;">
+                    <i data-lucide="heart" class="w-24 h-24 text-pink-500 fill-pink-100 stroke-[1.5]"></i>
+                </div>
+                <div class="absolute top-0 right-0" style="animation: orbit 2s infinite;">
+                    <i data-lucide="heart" class="w-8 h-8 text-red-400 fill-red-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl text-gray-800 mb-4 drop-shadow-sm animate-fade-in delay-300">
+            Hi, Aina! <span class="text-pink-500">💕</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-gray-600 max-w-lg font-medium animate-fade-in delay-500">
+            I made this tiny corner of the internet just for you.
+            <br />
+            <span class="text-sm text-gray-400 mt-2 block">(Because you deserve the world)</span>
+        </p>
+
+        <div class="absolute bottom-10 animate-bounce animate-fade-in delay-1000">
+            <span class="text-gray-400 text-sm">Scroll down</span>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl text-center text-gray-800 mb-12 handwriting">Why I Adore You</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-pink-100 p-8 rounded-3xl shadow-sm hover:shadow-md transition-all hover:scale-105 duration-300 border border-white/50">
+                    <div class="text-4xl mb-4">🌟</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">The Sound of Your Smile</h3>
+                    <p class="text-gray-700 leading-relaxed">It’s the highlight of my day. Your voice, your smile—even when it’s just a photo—has a way of making the whole world feel warmer and brighter.</p>
+                </div>
+                <div class="bg-purple-100 p-8 rounded-3xl shadow-sm hover:shadow-md transition-all hover:scale-105 duration-300 border border-white/50">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Your Mind</h3>
+                    <p class="text-gray-700 leading-relaxed">I love how you think, how dedicated you are to learning, and how your hard work makes me so proud of you.</p>
+                </div>
+                <div class="bg-blue-100 p-8 rounded-3xl shadow-sm hover:shadow-md transition-all hover:scale-105 duration-300 border border-white/50">
+                    <div class="text-4xl mb-4">🫂</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Your Presence</h3>
+                    <p class="text-gray-700 leading-relaxed">Thank you for being part of my life, it means so much to me.</p>
+                </div>
+                <div class="bg-yellow-100 p-8 rounded-3xl shadow-sm hover:shadow-md transition-all hover:scale-105 duration-300 border border-white/50">
+                    <div class="text-4xl mb-4">☕</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Little Things</h3>
+                    <p class="text-gray-700 leading-relaxed">Like the way you tell stories, or the sound of your laughter when you’re happy. I notice it all.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 relative z-10 bg-white/40 backdrop-blur-sm rounded-t-[3rem]">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block p-3 bg-purple-100 rounded-full mb-4">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-purple-500"></i>
+                </span>
+                <h2 class="text-4xl text-gray-800 handwriting">Our Little Moments</h2>
+            </div>
+
+            <div class="space-y-8">
+                <div class="flex gap-4 md:gap-8 items-start group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center text-pink-600 font-bold text-sm shadow-inner">1</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-50 flex-1 group-hover:border-pink-200 transition-colors">
+                        <span class="text-xs font-bold tracking-wider text-pink-400 uppercase">The Beginning</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-1 mb-2">A random question, unexpectedly you</h3>
+                        <p class="text-gray-600">What began as a simple, random question turned into conversations I now look forward to every single day.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 md:gap-8 items-start group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center text-pink-600 font-bold text-sm shadow-inner">2</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-50 flex-1 group-hover:border-pink-200 transition-colors">
+                        <span class="text-xs font-bold tracking-wider text-pink-400 uppercase">Core Memory</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-1 mb-2">Hearing you</h3>
+                        <p class="text-gray-600">Your laughter and the soft way you say my name over the phone never fail to make me smile.</p>
+                    </div>
+                </div>
+                 <div class="flex gap-4 md:gap-8 items-start group">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center text-pink-600 font-bold text-sm shadow-inner">3</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-pink-50 flex-1 group-hover:border-pink-200 transition-colors">
+                        <span class="text-xs font-bold tracking-wider text-pink-400 uppercase">Every Day</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-1 mb-2">Just being with you</h3>
+                        <p class="text-gray-600">Even without meeting yet, having you in my day makes everything feel lighter and warmer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-[70vh] flex flex-col items-center justify-center px-6 relative z-10 py-20">
+        <div class="max-w-md w-full text-center transition-all duration-500" id="surprise-container">
+            
+            <div id="step-0" class="flex flex-col items-center gap-8 animate-fade-in">
+                <h3 class="text-2xl md:text-3xl font-medium text-gray-700 tracking-wide">
+                    Can I ask you something?
+                </h3>
+                <div class="flex gap-4">
+                    <button onclick="goToStep(1)" class="px-6 py-2 rounded-full bg-white border border-pink-100 shadow-sm text-gray-600 hover:bg-pink-50 hover:text-pink-600 transition-all duration-300 transform hover:scale-105">
+                        Yes 🤍
+                    </button>
+                    <button onclick="goToStep(1)" class="px-6 py-2 rounded-full bg-white border border-pink-100 shadow-sm text-gray-600 hover:bg-pink-50 hover:text-pink-600 transition-all duration-300 transform hover:scale-105">
+                        Of course ✨
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-1" class="hidden flex-col items-center gap-8 animate-fade-in">
+                <h3 class="text-2xl md:text-3xl font-medium text-gray-700 tracking-wide">
+                    How do you feel right now?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+                    <button onclick="handleMood('happy')" class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white/50 border border-white hover:bg-white hover:shadow-md transition-all duration-300 group hover:scale-105">
+                        <span class="text-2xl">😊</span>
+                        <span class="text-sm text-gray-600">Happy</span>
+                    </button>
+                    <button onclick="handleMood('tired')" class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white/50 border border-white hover:bg-white hover:shadow-md transition-all duration-300 group hover:scale-105">
+                        <span class="text-2xl">😴</span>
+                        <span class="text-sm text-gray-600">Tired</span>
+                    </button>
+                    <button onclick="handleMood('missing')" class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white/50 border border-white hover:bg-white hover:shadow-md transition-all duration-300 group hover:scale-105">
+                        <span class="text-2xl">🥺</span>
+                        <span class="text-sm text-gray-600">Missing u</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-2" class="hidden flex-col items-center gap-6 animate-fade-in">
+                <div class="bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-white/50 w-full">
+                    <div class="flex justify-center mb-4" id="response-icon">
+                        </div>
+                    <p class="text-xl text-gray-700 font-medium mb-2" id="response-text">
+                        </p>
+                    <p class="text-sm text-gray-500">
+                        No matter how you feel, I'm really glad you're here.
+                    </p>
+                </div>
+                
+                <button id="final-btn" onclick="goToStep(3)" class="text-gray-400 text-sm hover:text-pink-500 transition-colors mt-4 hidden items-center gap-2 animate-bounce">
+                    One last thing...
+                </button>
+            </div>
+
+            <div id="step-3" class="hidden relative animate-fade-in">
+                <div class="absolute -inset-4 bg-pink-100/30 rounded-[2rem] blur-xl -z-10"></div>
+                <div class="bg-white p-10 rounded-[2rem] shadow-xl border border-pink-50 max-w-lg mx-auto">
+                    <div class="text-4xl mb-6 text-center animate-wiggle" style="animation: wiggle 2s infinite ease-in-out;">
+                        💌
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 handwriting text-center">
+                        Just wanted you to know...
+                    </h2>
+                    
+                    <div class="space-y-4 text-gray-600 leading-relaxed text-lg font-light text-center">
+                        <p>
+                            This wasn't made to be perfect. 
+                            It was made just for you.
+                        </p>
+                        <p>
+                            Your presence, even though we haven’t met yet, is the best gift of 2025 for me. Thank you for being exactly who you are.
+                        </p>
+                    </div>
+
+                    <!-- <div class="mt-8 pt-6 border-t border-pink-50 text-center">
+                        <p class="text-pink-400 text-sm font-bold tracking-widest uppercase">
+                            You mean a lot to me
+                        </p>
+                    </div> -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 text-center relative z-10 opacity-60">
+        <p class="text-gray-500 text-sm">Made with ❤️</p>
+        <p class="text-gray-400 text-xs mt-2">&copy; <span id="year"></span> - Specifically for You</p>
+    </footer>
+
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Floating Hearts Logic
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartCount = 15;
+
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.className = 'animate-float-heart absolute text-pink-200';
+            
+            // Random properties
+            const size = 10 + Math.random() * 20;
+            const left = Math.random() * 100;
+            const duration = 10 + Math.random() * 10;
+            const delay = Math.random() * 5;
+
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${left}vw`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.animationDelay = `${delay}s`;
+            
+            heartsContainer.appendChild(heart);
+        }
+
+        // 3. Hero Interaction (Mouse Move Effect)
+        const heroHeart = document.getElementById('hero-heart');
+        let mouseX = 0, mouseY = 0;
+        
+        // Use a simple animation loop for smoother performance
+        document.addEventListener('mousemove', (e) => {
+             const rect = heroHeart.getBoundingClientRect();
+             const centerX = rect.left + rect.width / 2;
+             const centerY = rect.top + rect.height / 2;
+             
+             // Calculate distance
+             const dist = Math.sqrt(
+                Math.pow(e.clientX - centerX, 2) + 
+                Math.pow(e.clientY - centerY, 2)
+             );
+
+             // Map distance to visual effects (Simple logic: closer = bigger & pinker)
+             // Max effect at 0px, min effect at 400px
+             let intensity = Math.max(0, 1 - dist / 400); 
+             
+             // Scale: 1 to 1.3
+             const scale = 1 + (intensity * 0.3);
+             
+             // Apply transform
+             heroHeart.style.transform = `scale(${scale})`;
+             
+             // Optional: Add drop shadow based on intensity
+             if (intensity > 0) {
+                 heroHeart.style.filter = `drop-shadow(0px 10px ${25 * intensity}px rgba(219, 39, 119, ${0.6 * intensity}))`;
+             } else {
+                 heroHeart.style.filter = 'none';
+             }
+        });
+
+        // 4. Surprise Section Logic (State Machine)
+        function goToStep(step) {
+            // Hide all steps
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.remove('flex')); // Tailwind flex fix
+            
+            // Show target step
+            const target = document.getElementById(`step-${step}`);
+            target.classList.remove('hidden');
+            
+            // If step is not 3 (reveal), make it flex to center items. Step 3 is block default.
+            if (step !== 3) {
+                target.classList.add('flex');
+            }
+        }
+
+        function handleMood(mood) {
+            goToStep(2);
+            
+            const responseText = document.getElementById('response-text');
+            const responseIcon = document.getElementById('response-icon');
+            
+            let text = "";
+            let iconHtml = "";
+
+            if (mood === 'happy') {
+                text = "I love seeing you happy. Your joy is contagious.";
+                iconHtml = '<i data-lucide="sun" class="w-8 h-8 text-yellow-400"></i>';
+            } else if (mood === 'tired') {
+                text = "You've worked so hard. I hope you can rest your mind soon.";
+                iconHtml = '<i data-lucide="moon" class="w-8 h-8 text-indigo-400"></i>';
+            } else if (mood === 'missing') {
+                text = "I miss you too. More than you know.";
+                iconHtml = '<i data-lucide="heart" class="w-8 h-8 text-pink-400"></i>';
+            }
+
+            responseText.textContent = text;
+            responseIcon.innerHTML = iconHtml;
+            
+            // Re-render the icon we just inserted
+            lucide.createIcons();
+
+            // Show the "One last thing" button after a delay
+            setTimeout(() => {
+                const btn = document.getElementById('final-btn');
+                btn.classList.remove('hidden');
+                btn.classList.add('flex'); // Make it visible and flex
+            }, 1500);
+        }
+
+        // Initialize console message
+        console.log("If you're reading this, I love you! ❤️");
+
+    </script>
+</body>
+</html>
